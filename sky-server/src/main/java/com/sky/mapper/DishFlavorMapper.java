@@ -1,8 +1,10 @@
 package com.sky.mapper;
 
 import com.sky.entity.DishFlavor;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -11,4 +13,11 @@ public interface DishFlavorMapper {
     @Options(useGeneratedKeys = true, keyProperty = "id")
     void insertBatch(List<DishFlavor> flavors);
 
+
+    @Delete("delete from dish_flavor where dish_id = #{dishId}")
+    void deleteByDishId(Long dishId);
+
+
+    @Select("select * from dish_flavor where dish_id=#{dishID}")
+    List<DishFlavor> getById(Long dishId);
 }

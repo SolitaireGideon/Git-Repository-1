@@ -94,7 +94,7 @@ public class EmployeeController {
         Employee employee=employeeService.getById(id);
         return Result.success(employee);
     }
-    @GetMapping
+    @PutMapping
     public Result update(EmployeeDTO employeeDTO) {
         log.info("更新操作{}", employeeDTO);
         employeeService.update(employeeDTO);

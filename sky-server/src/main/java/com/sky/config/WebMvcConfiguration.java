@@ -31,8 +31,8 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
 
     @Autowired
     private JwtTokenAdminInterceptor jwtTokenAdminInterceptor;
-    @Autowired
-    private Log4j2Filter log4j2Filter;
+//    @Autowired
+//    private Log4j2Filter log4j2Filter;
 
     /**
      * 注册自定义拦截器
