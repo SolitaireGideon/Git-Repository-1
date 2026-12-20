@@ -9,6 +9,7 @@ import com.sky.service.SetMealService;
 import com.sky.vo.SetmealVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,6 +22,7 @@ public class SetMealController {
     SetMealService setMealService;
 
     @PostMapping
+    @CacheEvict(cacheNames = "SetMealCache", key = "#setmealDTO.categoryId")
     public Result addSetMeal(SetmealDTO setmealDTO){
         log.info("add set meal");
         setMealService.add(setmealDTO);
@@ -35,6 +37,7 @@ public class SetMealController {
     }
 
     @PutMapping
+    @CacheEvict(cacheNames = "SetMealCache", allEntries = true)
     public Result updateSetMeal(SetmealDTO setmealDTO){
         log.info("update set meal");
         setMealService.update(setmealDTO);
@@ -42,6 +45,7 @@ public class SetMealController {
     }
 
     @PostMapping("/status/{status}")
+    @CacheEvict(cacheNames = "SetMealCache", allEntries = true)
     public Result updateSetMealStatus(@PathVariable Integer status){
         log.info("update set meal");
         setMealService.updateSetMealStatus(status);
@@ -49,6 +53,7 @@ public class SetMealController {
     }
 
     @DeleteMapping
+    @CacheEvict(cacheNames = "SetMealCache", allEntries = true)
     public Result deleteSetMeal(@RequestParam List<Long> ids){
         log.info("delete set meal");
         setMealService.deleteBatch(ids);
