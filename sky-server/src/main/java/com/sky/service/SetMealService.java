@@ -16,7 +16,7 @@ public interface SetMealService {
 
     void update(SetmealDTO setmealDTO);
 
-    void updateSetMealStatus(Integer status);
+    void updateSetMealStatus(Integer status,Long id);
 
     void deleteBatch(List<Long> ids);
 

@@ -46,9 +46,9 @@ public class SetMealController {
 
     @PostMapping("/status/{status}")
     @CacheEvict(cacheNames = "SetMealCache", allEntries = true)
-    public Result updateSetMealStatus(@PathVariable Integer status){
+    public Result updateSetMealStatus(@PathVariable Integer status , Long id){
         log.info("update set meal");
-        setMealService.updateSetMealStatus(status);
+        setMealService.updateSetMealStatus(status,id);
         return Result.success();
     }
 

@@ -28,7 +28,7 @@
         where id = #{id}
     </update>
     <delete id="deleteBatch">
-        delete from setmeal_dish in
+        delete from setmeal where id in
         <foreach collection="list" item="setmealDish" separator="," open="(" close=")" >
             #{id}
         </foreach>

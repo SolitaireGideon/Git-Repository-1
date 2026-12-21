@@ -35,6 +35,7 @@ public class SetMealServiceImpl implements SetMealService {
         List<SetmealDish> setmealDishes = setmealDTO.getSetmealDishes();
         if (setmealDishes!=null&&setmealDishes.size()>0) {
             setmealDishes.forEach(setmealDish -> {
+                setmealDish.setSetmealId(setmeal.getId());
                 setmealDishMapper.insert(setmealDish);
             });
         }
@@ -62,9 +63,9 @@ public class SetMealServiceImpl implements SetMealService {
     }
 
     @Override
-    public void updateSetMealStatus(Integer status) {
+    public void updateSetMealStatus(Integer status,Long id) {
         log.info("update set meal");
-        setmealMapper.updateSetMealStatus(status);
+        setmealMapper.updateSetMealStatus(status,id);
     }
 
     @Override
