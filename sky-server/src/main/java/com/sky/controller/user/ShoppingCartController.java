@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/user/shoppingCart")
 @Slf4j
@@ -22,4 +24,17 @@ public class ShoppingCartController {
         shoppingCartService.addShoppingCart(shoppingCartDTO);
         return Result.success();
     }
+
+    public Result<List<ShoppingCart>> list() {
+        log.info("list");
+        List<ShoppingCart> list=shoppingCartService.showShoppingCart();
+        return Result.success(list);
+    }
+
+    public Result clean(){
+        log.info("clean");
+        shoppingCartService.shoppingCartClean();
+        return Result.success();
+    }
 }
+
