@@ -16,4 +16,7 @@ public interface OrderMapper {
     List<Orders> getByStatusAndTime(Integer status, LocalDateTime time);
 
     void update(Orders orders);
+
+    @Select("select * from orders where id=#{id}")
+    Orders getById(Long id);
 }
