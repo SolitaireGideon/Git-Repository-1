@@ -24,4 +24,9 @@ public interface OrderMapper {
 
     @Select("select sum(amount) from orders where order_time>#{min} and order_time<#{max} and status=#{status}")
     BigDecimal sumByMap(Map map);
+
+    @Select("select count(*) from orders where order_time > #{min} and order_time< #{max}")
+    Integer countBymap(Map map);
+    @Select("select count(*) from orders where cancel_time >#{min} and cancel_time< #{max}")
+    Integer countCancelByMap(Map map);
 }

@@ -4,7 +4,10 @@ package com.sky.controller.admin;
 import com.sky.result.Result;
 import com.sky.service.EmployeeService;
 import com.sky.service.ReportService;
+import com.sky.vo.OrderReportVO;
+import com.sky.vo.SalesTop10ReportVO;
 import com.sky.vo.TurnoverReportVO;
+import com.sky.vo.UserReportVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -30,4 +33,33 @@ public class ReportController {
       TurnoverReportVO turnoverReportVO= reportService.getTurnoverStatistics(begin,end);
       return Result.success(turnoverReportVO);
     }
+
+    @GetMapping("/userStatistics")
+    public Result<UserReportVO> userStatistics
+            (@DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
+             @DateTimeFormat(pattern = "yyyy-MM-dd")  LocalDate end)
+    {
+        log.info("userStatistics begin={}, end={}", begin, end);
+        UserReportVO userReportVO = reportService.getUserStatistics(begin,end);
+        return Result.success(userReportVO);
+    }
+    @GetMapping("/orderStatistics")
+    public Result<OrderReportVO> orderStatistic
+            (@DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
+             @DateTimeFormat(pattern = "yyyy-MM-dd")  LocalDate end)
+        {
+        log.info("orderStatistics begin={}, end={}", begin, end);
+            OrderReportVO orderReportVO = reportService.getOrderStatistics(begin, end);
+            return Result.success(orderReportVO);
+        }
+
+     @GetMapping("/top10")
+    public Result<SalesTop10ReportVO> top10Statistic
+             (@DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
+              @DateTimeFormat(pattern = "yyyy-MM-dd")  LocalDate end)
+     {
+      log.info("top10Statistics begin={}, end={}", begin, end);
+         SalesTop10ReportVO salesTop10ReportVO = reportService.getTop10Static(begin,end);
+         return Result.success(salesTop10ReportVO);
+     }
 }
