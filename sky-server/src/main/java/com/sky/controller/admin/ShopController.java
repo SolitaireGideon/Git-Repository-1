@@ -14,9 +14,9 @@ public class ShopController {
     private RedisTemplate redisTemplate;
 
     @PutMapping("/{status}")
-    public Result setStatus(Integer Status){
-        log.info("status:{}",Status);
-        redisTemplate.opsForValue().set("status",Status);
+    public Result setStatus(@PathVariable("status") Integer status){
+        log.info("status:{}",status);
+        redisTemplate.opsForValue().set("status",status);
         return   Result.success();
     }
     @GetMapping("/status")

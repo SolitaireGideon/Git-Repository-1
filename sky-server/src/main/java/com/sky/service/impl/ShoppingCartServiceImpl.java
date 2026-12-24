@@ -37,7 +37,7 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         ShoppingCart shoppingCart = new ShoppingCart();
         BeanUtils.copyProperties(shoppingCartDTO, shoppingCart);
         Long currentId = BaseContext.getCurrentId();
-        shoppingCart.setId(currentId);
+        shoppingCart.setUserId(currentId);
         List<ShoppingCart> list=shoppingCartMapper.list(shoppingCart);
         
         if(list!=null&&list.size()!=0){

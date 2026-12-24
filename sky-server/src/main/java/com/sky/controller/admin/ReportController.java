@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpServletResponse;
 import java.time.LocalDate;
 
 @RestController
@@ -43,6 +44,8 @@ public class ReportController {
         UserReportVO userReportVO = reportService.getUserStatistics(begin,end);
         return Result.success(userReportVO);
     }
+
+
     @GetMapping("/orderStatistics")
     public Result<OrderReportVO> orderStatistic
             (@DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
@@ -61,5 +64,10 @@ public class ReportController {
       log.info("top10Statistics begin={}, end={}", begin, end);
          SalesTop10ReportVO salesTop10ReportVO = reportService.getTop10Static(begin,end);
          return Result.success(salesTop10ReportVO);
+     }
+     @GetMapping("/export")
+    public void export(HttpServletResponse response) {
+        reportService.getBussinessData(response);
+
      }
 }

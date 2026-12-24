@@ -118,13 +118,15 @@ public class ReportServiceImpl implements ReportService {
             map.put("max", max);
             Integer orderCount = orderMapper.countByMap(map);
             orderCountList.add(orderCount);
-            Integer orderCancelCount = orderMapper.countCancelByMap(map);
-            Integer validOrderCount = orderCount-orderCancelCount;
+            Integer validOrderCount = orderMapper.countCompletedByMap(map);
             validOrderList.add(validOrderCount);
             orderCountTotal+=orderCount;
             validOrderCountTotal+=validOrderCount;
         }
-            double orderCompletionRate = (validOrderCountTotal/orderCountTotal) * 100 ;
+        double orderCompletionRate = 0.0;
+        if (orderCountTotal > 0) {
+            orderCompletionRate = validOrderCountTotal.doubleValue() / orderCountTotal;
+        }
 
         return OrderReportVO
                 .builder()

@@ -27,6 +27,8 @@ public interface OrderMapper {
 
     @Select("select count(*) from orders where order_time > #{min} and order_time< #{max}")
     Integer countByMap(Map map);
-    @Select("select count(*) from orders where cancel_time >#{min} and cancel_time< #{max}")
+    @Select("select count(*) from orders where order_time > #{min} and order_time < #{max} and status = 5")
+    Integer countCompletedByMap(Map map);
+    @Select("select count(*) from orders where order_time > #{min} and order_time < #{max} and status = 6")
     Integer countCancelByMap(Map map);
 }
