@@ -1,5 +1,6 @@
 package com.sky.service.impl;
 
+import com.sky.exception.ShoppingCartBusinessException;
 import com.sky.context.BaseContext;
 import com.sky.dto.ShoppingCartDTO;
 import com.sky.entity.Dish;
@@ -77,5 +78,14 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
     public void shoppingCartClean() {
         Long userId = BaseContext.getCurrentId();
         shoppingCartMapper.cleanShoppingCart(userId);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void subtract(Long id){
+        Long userId=BaseContext.getCurrentId();
+        if(shoppingCartMapper.deleteLast(id,userId)==0&&shoppingCartMapper.decrease(id,userId)==0){
+            throw new ShoppingCartBusinessException("购物袋已更新，请刷新");
+        }
     }
 }

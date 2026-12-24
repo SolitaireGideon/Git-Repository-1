@@ -2,6 +2,8 @@ package com.sky.config;
 
 import com.alibaba.druid.filter.logging.Log4j2Filter;
 import com.sky.interceptor.JwtTokenAdminInterceptor;
+import com.sky.interceptor.UserIdentityInterceptor;
+import org.springframework.beans.factory.ObjectProvider;
 import com.sky.json.JacksonObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,7 +41,15 @@ public class WebMvcConfiguration extends WebMvcConfigurationSupport {
      *
      * @param registry
      */
+    @Autowired
+    private ObjectProvider<UserIdentityInterceptor> userIdentityInterceptor;
+
     protected void addInterceptors(InterceptorRegistry registry) {
+        UserIdentityInterceptor interceptor=userIdentityInterceptor.getIfAvailable();
+        if(interceptor!=null){
+            registry.addInterceptor(interceptor)
+                    .addPathPatterns("/user/addressBook/**","/user/shoppingCart/**","/user/order/**");
+        }
         log.info("开始注册自定义拦截器...");
         registry.addInterceptor(jwtTokenAdminInterceptor)
                 .addPathPatterns("/admin/**")

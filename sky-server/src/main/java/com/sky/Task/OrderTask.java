@@ -19,16 +19,8 @@ public class OrderTask {
 
     @Scheduled(cron = "0 * * * * ?")
     public void processTimeOutOrders() {
-        LocalDateTime time = LocalDateTime.now().plusMinutes(-15);
-        List<Orders> list = orderMapper.getByStatusAndTime(Orders.PENDING_PAYMENT, time);
-        if (list.size() > 0) {
-            list.forEach(orders -> {
-                orders.setStatus(Orders.CANCELLED);
-                orders.setCancelReason("订单超时,自动取消");
-                orders.setCancelTime(LocalDateTime.now());
-                orderMapper.update(orders);
-            });
-        }
+        LocalDateTime now=LocalDateTime.now();
+        orderMapper.expire(now,now.minusMinutes(15));
     }
 
     @Scheduled(cron = "0 0 1 * * ?")

@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 @Component
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name="sky.websocket.test-enabled",havingValue="true")
 public class WebSocketTask {
     @Autowired
     private WebSocketServer webSocketServer;

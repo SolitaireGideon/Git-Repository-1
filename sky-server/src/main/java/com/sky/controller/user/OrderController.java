@@ -1,5 +1,6 @@
 package com.sky.controller.user;
 
+import java.util.Map;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.result.Result;
 import com.sky.service.OrderService;
@@ -25,6 +26,23 @@ public class OrderController {
     public Result reminder(@PathVariable Long id){
         log.info("reminder");
         orderService.reminder(id);
+        return Result.success();
+    }
+
+    @GetMapping("/historyOrders")
+    public Result<Map<String,Object>> history(@RequestParam(defaultValue="0") int offset){
+        return Result.success(orderService.history(offset));
+    }
+
+    @PutMapping("/cancel/{id}")
+    public Result cancel(@PathVariable Long id){
+        orderService.cancel(id);
+        return Result.success();
+    }
+
+    @PutMapping("/demoPayment/{id}")
+    public Result pay(@PathVariable Long id){
+        orderService.demoPayment(id);
         return Result.success();
     }
 }

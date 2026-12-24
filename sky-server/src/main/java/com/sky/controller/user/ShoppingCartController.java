@@ -34,5 +34,10 @@ public class ShoppingCartController {
         shoppingCartService.shoppingCartClean();
         return Result.success();
     }
-}
 
+    @PostMapping("/sub/{id}")
+    public Result subtract(@PathVariable Long id){
+        shoppingCartService.subtract(id);
+        return Result.success();
+    }
+}

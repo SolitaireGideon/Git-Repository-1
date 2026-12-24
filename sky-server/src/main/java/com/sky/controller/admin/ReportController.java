@@ -46,7 +46,7 @@ public class ReportController {
     }
 
 
-    @GetMapping("/orderStatistics")
+    @GetMapping({"/ordersStatistics","/orderStatistics"})
     public Result<OrderReportVO> orderStatistic
             (@DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
              @DateTimeFormat(pattern = "yyyy-MM-dd")  LocalDate end)
@@ -67,7 +67,7 @@ public class ReportController {
      }
      @GetMapping("/export")
     public void export(HttpServletResponse response) {
-        reportService.getBussinessData(response);
+//        reportService.getBussinessData(response);
 
      }
 }

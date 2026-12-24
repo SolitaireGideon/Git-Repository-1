@@ -39,7 +39,7 @@ public class UserController {
         UserLoginVO userLoginVO = UserLoginVO.builder()
                 .id(user.getId())
                 .token(token)
-                .openid(user.getOpenid())
+                .username(user.getUsername())
                 .build();
         return Result.success(userLoginVO);
     }

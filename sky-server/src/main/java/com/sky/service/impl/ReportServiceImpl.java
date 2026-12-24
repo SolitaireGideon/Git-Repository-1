@@ -1,6 +1,5 @@
 package com.sky.service.impl;
 
-import com.sky.constant.StatusConstant;
 import com.sky.dto.GoodsSalesDTO;
 import com.sky.entity.Orders;
 import com.sky.mapper.OrderDetailMapper;
@@ -12,7 +11,7 @@ import com.sky.vo.SalesTop10ReportVO;
 import com.sky.vo.TurnoverReportVO;
 import com.sky.vo.UserReportVO;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.poi.util.StringUtil;
+import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -35,11 +34,15 @@ public class ReportServiceImpl implements ReportService {
     @Autowired
     private OrderDetailMapper orderDetailMapper;
 
+    private String join(List<?> list){
+        return list.stream().map(String::valueOf).collect(Collectors.joining(","));
+    }
+
     @Override
     public TurnoverReportVO getTurnoverStatistics(LocalDate begin, LocalDate end) {
         List<LocalDate> dateList = new ArrayList<>();
         dateList.add(begin);
-        while(!begin.isEqual(end)){
+        while(begin.isBefore(end)){
             begin=begin.plusDays(1);
             dateList.add(begin);
         }
@@ -55,8 +58,8 @@ public class ReportServiceImpl implements ReportService {
             turnover = turnover == null ? BigDecimal.valueOf(0.0) : turnover;
             turnoverList.add(turnover);
         }
-        String ListString1 = StringUtil.join(",", turnoverList);
-        String ListString2 = StringUtil.join(",", dateList);
+        String ListString1 = join(turnoverList);
+        String ListString2 = join(dateList);
         return TurnoverReportVO
                 .builder()
                 .turnoverList(ListString1)
@@ -68,7 +71,7 @@ public class ReportServiceImpl implements ReportService {
     public UserReportVO getUserStatistics(LocalDate begin, LocalDate end) {
         List<LocalDate> dateList = new ArrayList<>();
         dateList.add(begin);
-        while(!begin.isEqual(end)){
+        while(begin.isBefore(end)){
             begin=begin.plusDays(1);
             dateList.add(begin);
         }
@@ -80,16 +83,14 @@ public class ReportServiceImpl implements ReportService {
             Map mapNew = new HashMap();
             mapNew.put("min", min);
             mapNew.put("max", max);
-            Integer userTotal = userMapper.countByMap(mapNew);
-            userTotalList.add(userTotal);
+            newUserAmountList.add(userMapper.countByMap(mapNew));
             Map mapTotal = new HashMap();
             mapTotal.put("max", max);
-            Integer newUserAmount = userMapper.countByMap(mapTotal);
-            newUserAmountList.add(newUserAmount);
+            userTotalList.add(userMapper.countByMap(mapTotal));
         }
-        String ListString1 = StringUtil.join(",", dateList);
-        String ListString2 = StringUtil.join(",", userTotalList);
-        String ListString3 = StringUtil.join(",", newUserAmountList);
+        String ListString1 = join(dateList);
+        String ListString2 = join(userTotalList);
+        String ListString3 = join(newUserAmountList);
 
         return UserReportVO.builder()
                 .dateList(ListString1)
@@ -102,7 +103,7 @@ public class ReportServiceImpl implements ReportService {
     public OrderReportVO getOrderStatistics(LocalDate begin, LocalDate end) {
         List<LocalDate> dateList = new ArrayList<>();
         dateList.add(begin);
-        while(!begin.isEqual(end)){
+        while(begin.isBefore(end)){
             begin=begin.plusDays(1);
             dateList.add(begin);
         }
@@ -118,7 +119,8 @@ public class ReportServiceImpl implements ReportService {
             map.put("max", max);
             Integer orderCount = orderMapper.countByMap(map);
             orderCountList.add(orderCount);
-            Integer validOrderCount = orderMapper.countCompletedByMap(map);
+            map.put("status", Orders.COMPLETED);
+            Integer validOrderCount = orderMapper.countByMap(map);
             validOrderList.add(validOrderCount);
             orderCountTotal+=orderCount;
             validOrderCountTotal+=validOrderCount;
@@ -130,9 +132,9 @@ public class ReportServiceImpl implements ReportService {
 
         return OrderReportVO
                 .builder()
-                .dateList(StringUtil.join(",",dateList))
-                .validOrderCountList(StringUtil.join(",",validOrderList))
-                .orderCountList(StringUtil.join(",",orderCountList))
+                .dateList(join(dateList))
+                .validOrderCountList(join(validOrderList))
+                .orderCountList(join(orderCountList))
                 .orderCompletionRate(orderCompletionRate)
                 .totalOrderCount(orderCountTotal)
                 .validOrderCount(validOrderCountTotal)
@@ -154,8 +156,8 @@ public class ReportServiceImpl implements ReportService {
             nameList.add(dto.getName());
             numberList.add(dto.getNumber());
         }
-        String nameList1 = StringUtil.join(",", nameList);
-        String numberList1 = StringUtil.join(",", numberList);
+        String nameList1 = join(nameList);
+        String numberList1 = join(numberList);
 
 
         return SalesTop10ReportVO

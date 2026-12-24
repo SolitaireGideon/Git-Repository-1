@@ -50,8 +50,8 @@ public class WorkspaceServiceImpl implements WorkspaceService {
          */
 
         Map map = new HashMap();
-        map.put("begin",begin);
-        map.put("end",end);
+        map.put("min",begin);
+        map.put("max",end);
 
         //查询总订单数
         Integer totalOrderCount = orderMapper.countByMap(map);
@@ -94,7 +94,9 @@ public class WorkspaceServiceImpl implements WorkspaceService {
      */
     public OrderOverViewVO getOrderOverView() {
         Map map = new HashMap();
-        map.put("begin", LocalDateTime.now().with(LocalTime.MIN));
+        LocalDateTime now=LocalDateTime.now();
+        map.put("min",now.with(LocalTime.MIN));
+        map.put("max",now.with(LocalTime.MAX));
         map.put("status", Orders.TO_BE_CONFIRMED);
 
         //待接单

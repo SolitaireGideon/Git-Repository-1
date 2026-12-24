@@ -12,4 +12,5 @@ public interface ShoppingCartService {
 
     void shoppingCartClean();
 
+    void subtract(Long id);
 }
