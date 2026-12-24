@@ -116,7 +116,7 @@ public class ReportServiceImpl implements ReportService {
             Map map = new HashMap();
             map.put("min", min);
             map.put("max", max);
-            Integer orderCount = orderMapper.countBymap(map);
+            Integer orderCount = orderMapper.countByMap(map);
             orderCountList.add(orderCount);
             Integer orderCancelCount = orderMapper.countCancelByMap(map);
             Integer validOrderCount = orderCount-orderCancelCount;
