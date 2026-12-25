@@ -67,7 +67,6 @@ public class ReportController {
      }
      @GetMapping("/export")
     public void export(HttpServletResponse response) {
-//        reportService.getBussinessData(response);
-
+        reportService.getBussinessData(response);
      }
 }
